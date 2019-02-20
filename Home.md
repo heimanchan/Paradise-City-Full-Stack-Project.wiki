@@ -16,8 +16,10 @@ Welcome to the AirDnD Full-Stack-Project wiki!
 * spot_id references spots
 
 # spots
-| id          | integer  | not null, primary key   |
+
+| column      | data type| details                 |
 |-------------|----------|-------------------------|
+| id          | integer  | not null, primary key   |
 | title       | string   | not null                |
 | price       | integer  | not null                |
 | max_guests  | integer  | Not null                |
@@ -31,6 +33,11 @@ Welcome to the AirDnD Full-Stack-Project wiki!
 | city_id     | integer  | Not null, foreign key   |
 | created_at  | datetime | not null                |
 | updated_at  | datetime | not null                |
+* owner_id references users
+* index on owner_id
+* price is in per night
+* city_id references city
+* index on city_id
 
 # cities
 | column     | data type| details                        |
