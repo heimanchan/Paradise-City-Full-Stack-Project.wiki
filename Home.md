@@ -1,4 +1,4 @@
-Welcome to the AirDnD Full-Stack-Project wiki! 
+This is the database schema of the AirDnD Full-Stack-Project wiki! 
 
 # users
 | column          | data type | details                      |
