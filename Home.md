@@ -13,7 +13,6 @@ Welcome to the AirDnD Full-Stack-Project wiki!
 | updated_at      | datetime  |                              |
 * index on username, unique: true
 * index on session_token, unique: true
-* index on spot_id, unique: true
 * spot_id references spots
 
 # spots
@@ -37,7 +36,6 @@ Welcome to the AirDnD Full-Stack-Project wiki!
 | column     | data type| details                        |
 |------------|----------|--------------------------------|
 | id         | integer  | not null, primary key          |
-| spot_id    | integer  | not null, indexed, foreign key |
 | created_at | datetime | not null                       |
 | updated_at | datetime | not null                       |
 
@@ -45,6 +43,23 @@ Welcome to the AirDnD Full-Stack-Project wiki!
 | column          | data type | details                        |
 |-----------------|-----------|--------------------------------|
 | id              | integer   | not null, primary key          |
-| date            | datetime  | not null                       |
+| date range      | datetime  | not null                       |
+| spot_id         | integer   | not null, indexed, foreign key |
 | owner_id        | integer   | not null, indexed, foreign key |
 | guest_id        | integer   | not null, indexed, foreign key |
+| created_at      | datetime  | not null                       |
+| updated_at      | datetime  | not null                       |
+
+# reviews
+| column          | data type | details                  |
+|------------|----------|--------------------------------|
+| id         | integer  | not null, primary key          |
+| author_id  | integer  | not null, indexed, foreign key |
+| spot_id    | integer  | not null, indexed, foreign key |
+| rating     | float    | Not null                       |
+| body       | text     | Not null                       |
+| created_at | datetime | not null                       |
+| updated_at | datetime | not null                       |
+user_id references users
+spot_id references spots
+index on :spot_id, :user_id, unique: true
