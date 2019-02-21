@@ -34,6 +34,7 @@
 | `spot_id`         | integer   | not null, indexed, foreign key |
 | `owner_id`        | integer   | not null, indexed, foreign key |
 | `guest_id`        | integer   | not null, indexed, foreign key |
+
 *`owner_id`, `guest_id` references `users`
 *`spot_id` references `spots`
 
