@@ -20,7 +20,8 @@
 * `city_id` references `cities`
 * index on `city_id`
 
-# `**cities**`
+
+# `cities`
 | column     | data type| details                        |
 |------------|----------|--------------------------------|
 | `id`         | integer  | not null, primary key          |
