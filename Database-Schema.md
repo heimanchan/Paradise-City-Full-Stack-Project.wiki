@@ -6,7 +6,6 @@
 | `password_digest` | string    | not null                     |
 | `session_token`   | string    | not null, indexed, unique    |
 | `spot_id`         | integer   | foreign key, indexed, unique |
-| `profile_picture` | string    |                              |
 * index on `username`, unique: true
 * index on `session_token`, unique: true
 * index on `spot_id`, unique: true
@@ -48,6 +47,10 @@
 | `owner_id`        | integer   | not null, indexed, foreign key |
 | `guest_id`        | integer   | not null, indexed, foreign key |
 
+* `spot_id` references `spots`
+*  `owner_id`, `guest_id` references `users`
+
+
 # `reviews`
 | column          | data type | details                  |
 |------------|----------|--------------------------------|
@@ -56,6 +59,48 @@
 | `spot_id`    | integer  | not null, indexed, foreign key |
 | `rating`     | float    | Not null                       |
 | `body`       | text     | Not null                       |
-`user_id` references `users`
-`spot_id` references `spots`
-index on :`spot_id`, :`user_id`, unique: true
+
+* `user_id` references `users`
+* `spot_id` references `spots`
+* index on :`spot_id`, :`user_id`, unique: true
+
+# `user_reviews`
+| column name | data type | details              |
+|-------------|-----------|----------------------|
+| `author_id`   | integer   | indexed, foreign key |
+| `review_id`   | integer   | indexed, foreign key |
+* `author_id` references `users`
+* `review_id` references `reviews`
+
+# `spot_reviews`
+| column name | data type | details              |
+|-------------|-----------|----------------------|
+| `spot_id`   | integer   | indexed, foreign key |
+| `review_id` | integer   | indexed, foreign key |
+* `spot_id` references `spots`
+* `review_id` references `reviews`
+
+
+# `owner_spots`
+| column name | data type | details              |
+|-------------|-----------|----------------------|
+| `owner_id`  | integer   | indexed, foreign key |
+| `spot_id`   | integer   | indexed, foreign key |
+* `owner_id` references `users`
+* `spot_id` references `spots`
+
+# `city_spots`
+| column name | data type | details              |
+|-------------|-----------|----------------------|
+| `city_id`   | integer   | indexed, foreign key |
+| `spot_id`   | integer   | indexed, foreign key |
+* `city_id` references `city`
+* `spot_id` references `spots`
+
+# `user_bookings`
+| column name  | data type | details              |
+|--------------|-----------|----------------------|
+| `user_id`    | integer   | indexed, foreign key |
+| `booking_id` | integer   | indexed, foreign key |
+* `user_id` references `users`
+* `booking_id` references `bookings`
