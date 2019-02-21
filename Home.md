@@ -1,0 +1,1 @@
+[Database Schema](https://github.com/heimanchan/Full-Stack-Project/wiki/Database-Schema)
