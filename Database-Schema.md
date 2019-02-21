@@ -1,36 +1,19 @@
-This is the database schema of the AirDnD Full-Stack-Project wiki! 
-
-# `users`
-| column          | data type | details                      |
-|-----------------|-----------|------------------------------|
-| `id`              | integer   | not null, primary key        |
-| `name`            | string    | not null                     |
-| `username`        | string    | not null, indexed            |
-| `password_digest` | string    | not null                     |
-| `session_token`   | string    | not null, indexed, unique    |
-| `profile_picture` | string    |                              |
-| `created_at`      | datetime  | not null                     |
-| `updated_at`      | datetime  |                              |
-* index on `username`, unique: true
-* index on `session_token`, unique: true
-* `spot_id` references `spots`
-
 # `spots`
 
 | column      | data type| details                 |
 |-------------|----------|-------------------------|
 | `id`          | integer  | not null, primary key   |
-| title       | string   | not null                |
-| price       | integer  | not null                |
-| max_guests  | integer  | Not null                |
-| beds        | integer  |                         |
-| bedrooms    | integer  |                         |
-| amenities   | array    | In a range of amenities |
-| description | text     | Not null                |
-| address     | string   | Not null                |
-| booked_date | date     |                         |
-| owner_id    | integer  | Not null, foreign key   |
-| city_id     | integer  | Not null, foreign key   |
+| `title`       | string   | not null                |
+| `price`       | integer  | not null                |
+| `max_guests`  | integer  | Not null                |
+| `beds`        | integer  |                         |
+| `bedrooms`    | integer  |                         |
+| `amenities`   | array    | In a range of amenities |
+| `description` | text     | Not null                |
+| `address`     | string   | Not null                |
+| `booked_date` | date     |                         |
+| `owner_id`    | integer  | Not null, foreign key   |
+| `city_id`     | integer  | Not null, foreign key   |
 * `owner_id` references `users`
 * index on `owner_id`
 * `price` is in per night
