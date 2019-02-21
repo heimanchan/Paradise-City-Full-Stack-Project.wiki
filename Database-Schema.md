@@ -22,8 +22,10 @@
 | `amenities`   | array    | In a range of amenities |
 | `description` | text     | Not null                |
 | `address`     | string   | Not null                |
+| `ratings`     | integer  | Not null                |
 | `owner_id`    | integer  | Not null, foreign key   |
 | `city_id`     | integer  | Not null, foreign key   |
+
 * `owner_id` references `users`
 * index on `owner_id`
 * `price` is in per night
