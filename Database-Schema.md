@@ -27,16 +27,16 @@
 
 
 # bookings
-| column          | data type | details                        |
-|-----------------|-----------|--------------------------------|
+| column            | data type | details                        |
+|-------------------|-----------|--------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `booked_daterange`      | date  | not null                       |
+| `booked_daterange`| date      | not null                       |
 | `spot_id`         | integer   | not null, indexed, foreign key |
 | `owner_id`        | integer   | not null, indexed, foreign key |
 | `guest_id`        | integer   | not null, indexed, foreign key |
 
-*`owner_id`, `guest_id` references `users`
-*`spot_id` references `spots`
+* `owner_id`, `guest_id` references `users`
+* `spot_id` references `spots`
 
 # reviews
 | column          | data type | details                  |
