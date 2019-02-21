@@ -3,13 +3,12 @@
 |-----------------|-----------|------------------------------|
 | `id`            | integer   | not null, primary key        |
 | `username`        | string    | not null, indexed            |
+| `first_name`      | string    | not null                     |
+| `last_name`       | string    | not null                     |
 | `password_digest` | string    | not null                     |
 | `session_token`   | string    | not null, indexed, unique    |
-| `spot_id`         | integer   | foreign key, indexed, unique |
 * index on `username`, unique: true
 * index on `session_token`, unique: true
-* index on `spot_id`, unique: true
-* `spot_id` references `spots`
 
 # `spots`
 | column      | data type| details                 |
@@ -18,12 +17,11 @@
 | `title`       | string   | not null                |
 | `price`       | integer  | not null                |
 | `max_guests`  | integer  | Not null                |
-| `beds`        | integer  |                         |
-| `bedrooms`    | integer  |                         |
+| `num_beds`        | integer  |                         |
+| `num_bedrooms`    | integer  |                         |
 | `amenities`   | array    | In a range of amenities |
 | `description` | text     | Not null                |
 | `address`     | string   | Not null                |
-| `booked_date` | date     |                         |
 | `owner_id`    | integer  | Not null, foreign key   |
 | `city_id`     | integer  | Not null, foreign key   |
 * `owner_id` references `users`
@@ -42,10 +40,12 @@
 | column          | data type | details                        |
 |-----------------|-----------|--------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `booked_daterange`      | datetime  | not null                       |
+| `start_date`      | datetime  | not null                       |
+| `end_date`        | datetime  | not null                       |
 | `spot_id`         | integer   | not null, indexed, foreign key |
 | `owner_id`        | integer   | not null, indexed, foreign key |
 | `guest_id`        | integer   | not null, indexed, foreign key |
+| `num_guests`      | datetime  | not null                       |
 
 * `spot_id` references `spots`
 *  `owner_id`, `guest_id` references `users`
@@ -57,7 +57,7 @@
 | `id`         | integer  | not null, primary key          |
 | `author_id`  | integer  | not null, indexed, foreign key |
 | `spot_id`    | integer  | not null, indexed, foreign key |
-| `rating`     | float    | Not null                       |
+| `ratings`     | float    | Not null                       |
 | `body`       | text     | Not null                       |
 
 * `user_id` references `users`
