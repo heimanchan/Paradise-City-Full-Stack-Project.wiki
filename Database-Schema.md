@@ -1,6 +1,6 @@
 # `spots`
 
-| column      | data type| details                 |
+| **column**      | data type| details                 |
 |-------------|----------|-------------------------|
 | `id`          | integer  | not null, primary key   |
 | `title`       | string   | not null                |
@@ -20,7 +20,7 @@
 * `city_id` references `cities`
 * index on `city_id`
 
-# cities
+# `**cities**`
 | column     | data type| details                        |
 |------------|----------|--------------------------------|
 | `id`         | integer  | not null, primary key          |
