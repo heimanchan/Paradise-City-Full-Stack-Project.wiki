@@ -1,3 +1,17 @@
+# `users`
+| column name     | data type | details                      |
+|-----------------|-----------|------------------------------|
+| `id`            | integer   | not null, primary key        |
+| `username`        | string    | not null, indexed            |
+| `password_digest` | string    | not null                     |
+| `session_token`   | string    | not null, indexed, unique    |
+| `spot_id`         | integer   | foreign key, indexed, unique |
+| `profile_picture` | string    |                              |
+* index on `username`, unique: true
+* index on `session_token`, unique: true
+* index on `spot_id`, unique: true
+* `spot_id` references `spots`
+
 # `spots`
 
 | **column**      | data type| details                 |
