@@ -34,7 +34,7 @@
 | column     | data type| details                        |
 |------------|----------|--------------------------------|
 | `id`         | integer  | not null, primary key          |
-
+| `name`         | string  | not null         |
 
 # `bookings`
 | column          | data type | details                        |
