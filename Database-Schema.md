@@ -1,19 +1,19 @@
 This is the database schema of the AirDnD Full-Stack-Project wiki! 
 
-# users
+# `users`
 | column          | data type | details                      |
 |-----------------|-----------|------------------------------|
-| id              | integer   | not null, primary key        |
-| name            | string    | not null                     |
-| username        | string    | not null, indexed            |
-| password_digest | string    | not null                     |
-| session_token   | string    | not null, indexed, unique    |
-| profile_picture | string    |                              |
-| created_at      | datetime  | not null                     |
-| updated_at      | datetime  |                              |
-* index on username, unique: true
-* index on session_token, unique: true
-* spot_id references spots
+| `id`              | integer   | not null, primary key        |
+| `name`            | string    | not null                     |
+| `username`        | string    | not null, indexed            |
+| `password_digest` | string    | not null                     |
+| `session_token`   | string    | not null, indexed, unique    |
+| `profile_picture` | string    |                              |
+| `created_at`      | datetime  | not null                     |
+| `updated_at`      | datetime  |                              |
+* index on `username`, unique: true
+* index on `session_token`, unique: true
+* `spot_id` references `spots`
 
 # spots
 
