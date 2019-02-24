@@ -1,4 +1,5 @@
 # Welcome to the Paradise City wiki!
+This is my full-stack AirBnB clone.
 
 * [MVP List](https://github.com/heimanchan/Paradise-City-Full-Stack-Project/wiki/MVP-List)
 * [Database Schema](https://github.com/heimanchan/Full-Stack-Project/wiki/Database-Schema)
