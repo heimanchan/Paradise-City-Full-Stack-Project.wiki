@@ -1,4 +1,4 @@
-# `users`
+## `users`
 | column name     | data type | details                      |
 |-----------------|-----------|------------------------------|
 | `id`            | integer   | not null, primary key        |
@@ -10,7 +10,7 @@
 * index on `username`, unique: true
 * index on `session_token`, unique: true
 
-# `spots`
+## `spots`
 | column      | data type| details                 |
 |-------------|----------|-------------------------|
 | `id`          | integer  | not null, primary key   |
@@ -32,13 +32,13 @@
 * `city_id` references `cities`
 * index on `city_id`
 
-# `cities`
+## `cities`
 | column     | data type| details                        |
 |------------|----------|--------------------------------|
 | `id`         | integer  | not null, primary key          |
 | `name`         | string  | not null         |
 
-# `bookings`
+## `bookings`
 | column          | data type | details                        |
 |-----------------|-----------|--------------------------------|
 | `id`              | integer   | not null, primary key          |
@@ -53,7 +53,7 @@
 *  `owner_id`, `guest_id` references `users`
 
 
-# `reviews`
+## `reviews`
 | column          | data type | details                  |
 |------------|----------|--------------------------------|
 | `id`         | integer  | not null, primary key          |
@@ -66,7 +66,7 @@
 * `spot_id` references `spots`
 * index on :`spot_id`, :`user_id`, unique: true
 
-# `user_reviews`
+## `user_reviews`
 | column name | data type | details              |
 |-------------|-----------|----------------------|
 | `author_id`   | integer   | indexed, foreign key |
@@ -74,7 +74,7 @@
 * `author_id` references `users`
 * `review_id` references `reviews`
 
-# `spot_reviews`
+## `spot_reviews`
 | column name | data type | details              |
 |-------------|-----------|----------------------|
 | `spot_id`   | integer   | indexed, foreign key |
@@ -83,7 +83,7 @@
 * `review_id` references `reviews`
 
 
-# `owner_spots`
+## `owner_spots`
 | column name | data type | details              |
 |-------------|-----------|----------------------|
 | `owner_id`  | integer   | indexed, foreign key |
@@ -91,7 +91,7 @@
 * `owner_id` references `users`
 * `spot_id` references `spots`
 
-# `city_spots`
+## `city_spots`
 | column name | data type | details              |
 |-------------|-----------|----------------------|
 | `city_id`   | integer   | indexed, foreign key |
@@ -99,7 +99,7 @@
 * `city_id` references `city`
 * `spot_id` references `spots`
 
-# `user_bookings`
+## `user_bookings`
 | column name  | data type | details              |
 |--------------|-----------|----------------------|
 | `user_id`    | integer   | indexed, foreign key |
