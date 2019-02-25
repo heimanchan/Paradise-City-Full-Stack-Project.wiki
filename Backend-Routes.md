@@ -18,12 +18,12 @@
 * `DELETE /api/listings/:id` - Remove a spot
 
 ### `bookings`
-* `GET /api/users/:id/bookings` -User show page shows all their bookings
+* `GET /api/users/:id/bookings` -User show page shows index of all their bookings
 * `POST /api/bookings` -Make a booking for a spot
 * `PATCH /api/bookings/:id` -Edit a booking
 * `DELETE /api/bookings/:id` -Cancel a booking
 
 ### `reviews`
-* GET /api/listings/:id/reviews -Spot show page shows all its reviews
-* POST /api/reviews -Write a review
-* DELETE /api/reviews/:id -Delete a review
+* `GET /api/listings/:id/reviews` -Spot show page shows index of all its reviews
+* `POST /api/reviews` -Write a review
+* `DELETE /api/reviews/:id` -Delete a review
