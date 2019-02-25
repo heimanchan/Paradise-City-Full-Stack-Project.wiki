@@ -24,6 +24,6 @@
 * `DELETE /api/bookings/:id` -Cancel a booking
 
 ### `reviews`
-* `GET /api/listings/:id/reviews` -Spot show page shows index of all its reviews
+* `GET /api/spots/:id/reviews` -Spot show page shows index of all its reviews
 * `POST /api/reviews` -Write a review
 * `DELETE /api/reviews/:id` -Delete a review
