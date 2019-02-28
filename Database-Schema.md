@@ -22,6 +22,8 @@
 | `amenities`   | array    | In a range of amenities |
 | `description` | text     | Not null                |
 | `address`     | string   | Not null                |
+| `lng`     | float   | Not null                |
+| `lat`     | float   | Not null                |
 | `ratings`     | integer  | Not null                |
 | `owner_id`    | integer  | Not null, foreign key   |
 | `city_id`     | integer  | Not null, foreign key   |
@@ -73,5 +75,4 @@
 | `user_id` | integer   | indexed, foreign key |
 * `spot_id` references `spots`
 * `user_id` references `users`
-
 
